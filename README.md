@@ -1,59 +1,66 @@
-# داشبورد مدیریت پروژه‌ها
+# Crypto Dashboard (Next.js + TypeScript)
 
-این پروژه یک داشبورد مدیریت پروژه ساده است که با **React** و **Context API** ساخته شده است.  
-هدف این پروژه نمایش توانایی‌ها در زمینه مدیریت وضعیت (State Management)، طراحی کامپوننت‌های ماژولار، و ساخت یک رابط کاربری کاربردی و جذاب است.
+A responsive cryptocurrency analytics dashboard built with **Next.js 14**, **TypeScript**, **Tailwind CSS**, **Zustand**, **Recharts**, and **Axios**. Supports switching seamlessly between live market APIs and local mock datasets via environment configuration.
 
-## ویژگی‌ها
-- مشاهده لیست پروژه‌ها
-- افزودن پروژه جدید
-- تغییر وضعیت پروژه‌ها (فعال، درحال انجام، تکمیل شده)
-- حذف پروژه‌ها
-- مدیریت State با Context API بدون نیاز به Redux یا کتابخانه‌های پیچیده
+## Features
 
-## تکنولوژی‌ها
-- React (با استفاده از Vite یا Create React App)
-- Context API برای مدیریت وضعیت
-- TailwindCSS برای طراحی رابط کاربری
-- LocalStorage برای ذخیره‌سازی داده‌ها
+- **Market overview table** with sortable/filterable coin rows (`CoinTable`, `CoinRow`)
+- **Live search** (`SearchBar`) for quick coin lookup
+- **Dynamic coin detail pages** (`/coin/[id]`) with interactive price charts (`LineChart` powered by Recharts)
+- **Dark / light theme toggle** (`ThemeToggle`)
+- **Offline-friendly mock mode** via `NEXT_PUBLIC_USE_MOCK` using `public/mock/coins.json` and `public/mock/market_chart.json`
+- **Global state management** with Zustand (`lib/store.ts`) and typed API layer (`lib/api.ts`)
 
-## اجرای پروژه
+## Tech Stack
 
-۱. ابتدا مخزن را کلون کنید:
+- **Framework:** Next.js 14 (Pages Router), React 18
+- **Language:** TypeScript 5
+- **Styling:** Tailwind CSS 3, PostCSS
+- **Charts & Data:** Recharts, Axios
+- **State:** Zustand
+- **Linting:** ESLint (`eslint-config-next`)
 
-```bash
-git clone https://github.com/farzinkamrany/project-dashboard.git
+## Project Structure
+
+```text
+├── components/
+│   ├── CoinRow.tsx
+│   ├── CoinTable.tsx
+│   ├── Layout.tsx
+│   ├── LineChart.tsx
+│   ├── SearchBar.tsx
+│   └── ThemeToggle.tsx
+├── lib/
+│   ├── api.ts          # API client with mock/live switching
+│   └── store.ts        # Zustand store
+├── pages/
+│   ├── _app.tsx
+│   ├── index.tsx       # Market overview
+│   └── coin/[id].tsx   # Coin detail & price chart
+├── public/mock/
+│   ├── coins.json
+│   └── market_chart.json
+└── styles/
+    └── globals.css
 ```
 
-۲. وارد پوشه پروژه شوید:
+## Getting Started
 
 ```bash
-cd project-dashboard
-```
-
-۳. وابستگی‌ها را نصب کنید:
-
-```bash
+git clone https://github.com/farzinkamrany/crypto-dashboard-next.git
+cd crypto-dashboard-next
 npm install
-```
-
-۴. پروژه را اجرا کنید:
-
-```bash
+cp .env.example .env.local
 npm run dev
 ```
 
-## ساختار پروژه
+Open [http://localhost:3000](http://localhost:3000).
 
-```
-src/
-├── components/     # کامپوننت‌های قابل استفاده مجدد
-├── context/        # Context API برای مدیریت وضعیت
-├── pages/          # صفحات اصلی (Dashboard, Projects)
-├── App.jsx         # نقطه شروع برنامه
-└── index.js        # رندر اصلی برنامه
-```
+## Scripts
 
-## آینده پروژه
-- اضافه کردن احراز هویت (Authentication)
-- اضافه کردن Drag & Drop برای مدیریت تسک‌ها
-- اتصال به یک API واقعی در آینده
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start Next.js development server |
+| `npm run build` | Build production bundle |
+| `npm start` | Serve production build |
+| `npm run lint` | Run ESLint across JS/TS files |
